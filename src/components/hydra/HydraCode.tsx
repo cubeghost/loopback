@@ -18,7 +18,7 @@ export function HydraCode() {
       <a href={hydraUrl} target="_blank">
         open in hydra
       </a>
-      <details open>
+      <details>
         <summary>hydra source code</summary>
         <code>
           <pre>{code}</pre>

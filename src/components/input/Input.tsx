@@ -35,7 +35,11 @@ export function Input({ index }: InputProps) {
           } as React.CSSProperties
         }
       >
-        <InputSource source={source} setSource={(source) => setSource(index, source)} />
+        <InputSource
+          index={index}
+          source={source}
+          setSource={(source) => setSource(index, source)}
+        />
         <InputEffect
           index={index}
           effect={effect}

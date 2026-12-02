@@ -1,18 +1,46 @@
 .input-panel {
-  grid-area: var(--grid-area);
+  /* grid-area: var(--grid-area); */
+  position: absolute;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  --panel-width: calc((var(--max-width) - var(--hydra-width)) / 2);
+  width: var(--panel-width);
   gap: 2rem;
   margin-top: -2rem;
+  z-index: 2;
+}
+
+@media screen and (max-width: 1340px) {
+  .input-panel {
+    --translate: clamp(0px, calc(670px - 50vw), calc(var(--panel-width) - 40px));
+    transition: transform 200ms ease-in-out;
+  }
+
+  .input-panel-0:hover,
+  .input-panel-0:focus-within,
+  .input-panel-0:has(*:active) {
+    transform: translateX(-40px);
+  }
+
+  .input-panel-1:hover,
+  .input-panel-1:focus-within,
+  .input-panel-1:has(*:active) {
+    transform: translateX(40px);
+  }
 }
 
 .input-panel-0 {
+  left: 0;
+  transform: translateX(calc(-1 * var(--translate)));
   margin-right: 0.5rem;
   align-items: flex-start;
 }
 
+
 .input-panel-1 {
+  right: 0;
+  transform: translateX(var(--translate));
   margin-left: 0.5rem;
   align-items: flex-end;
 }

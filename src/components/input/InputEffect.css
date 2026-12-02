@@ -200,3 +200,75 @@
 .effect-option.effect-option-0 .thumbnail {
   opacity: 0.35;
 }
+
+.effects .effect-toggle {
+  position: relative;
+}
+
+.effects .effect-toggle input[type=checkbox] {
+  position: absolute;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  inset: 0;
+}
+
+.effects .effect-toggle {
+  --b: 0.75rem;
+  /* the boder thickness */
+  --a: 40deg;
+  /* control the progression */
+
+  display: block;
+  box-sizing: content-box;
+  width: 2rem;
+  aspect-ratio: 1;
+  padding: var(--b);
+  border-radius: 50%;
+  background: var(--foreground);
+  --g: /var(--b) var(--b) no-repeat radial-gradient(50% 50%, #000 97%, #0000);
+  mask: top var(--g),
+    calc(50% + 50%*sin(var(--a))) calc(50% - 50%*cos(var(--a))) var(--g),
+    linear-gradient(#0000 0 0) content-box intersect,
+    conic-gradient(#000 var(--a), #0000 0);
+}
+
+.effects .effect-toggle:after {
+  content: "";
+  display: block;
+  box-sizing: content-box;
+  width: 2rem;
+  aspect-ratio: 1;
+  padding: var(--b);
+  position: absolute;
+  inset: 0;
+  background: var(--highlight);
+  mask:
+    calc(50% + 50%*sin(var(--a))) calc(50% - 50%*cos(var(--a))) var(--g);
+  transform: rotate(calc(var(--a) * -1));
+  transition: transform 200ms ease;
+}
+
+.effects .effect-toggle:has(:checked):after {
+  transform: rotate(0deg);
+}
+
+.input-panel-0 .effects .port-horizontal {
+  top: 68px;
+  left: 6px;
+}
+
+.input-panel-0 .effects .port-vertical {
+  bottom: 20px;
+  right: 80px;
+}
+
+.input-panel-1 .effects .port-horizontal {
+  top: 136px;
+  right: 6px;
+}
+
+.input-panel-1 .effects .port-vertical {
+  bottom: 6px;
+  right: 134px;
+}

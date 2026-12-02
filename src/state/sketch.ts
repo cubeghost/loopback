@@ -1,5 +1,6 @@
 import { create } from "zustand";
-import { VIDEO_ASSETS, type BlendMode } from "../constants";
+import { type BlendMode } from "../constants";
+import { VIDEO_ASSETS } from "../assets";
 import type { Effect } from "../effects";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { crushStorage } from "./url-store";
@@ -45,6 +46,7 @@ const SOURCE_VALUE_KEYS: {
 
 export type SketchEffect = {
   id: Effect["id"];
+  color: boolean;
 };
 
 export interface SketchFeedback {
@@ -86,7 +88,7 @@ export const useSketch = create<SketchState>()(
       sources: {
         0: {
           type: "video",
-          videoUrl: VIDEO_ASSETS.find((v) => v.id === "wiki")!.videoUrl,
+          videoUrl: VIDEO_ASSETS.find((v) => v.id === "homer")!.videoUrl,
         },
         1: {
           type: "video",
@@ -115,9 +117,11 @@ export const useSketch = create<SketchState>()(
       effects: {
         0: {
           id: "1",
+          color: true,
         },
         1: {
           id: "0",
+          color: true,
         },
       },
       setInputEffect: (index, effect) =>

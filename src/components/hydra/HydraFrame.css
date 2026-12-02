@@ -1,7 +1,9 @@
 .hydra {
-  grid-area: frame;
+  /* grid-area: frame; */
   position: relative;
+  width: var(--hydra-width);
   overflow: visible;
+  margin: 0 auto;
 }
 
 .hydra-frame {

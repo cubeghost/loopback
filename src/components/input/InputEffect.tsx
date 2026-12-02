@@ -23,20 +23,24 @@ export function InputEffect({ index, effect, setEffect }: EffectProps) {
 
   function selectPrevious() {
     const previous = (parseInt(effect.id) - 1 + EFFECTS.length) % EFFECTS.length;
-    setEffect({
-      id: previous.toString() as SketchEffect["id"],
-    });
+    setEffect({ id: previous.toString() as SketchEffect["id"] });
+    play();
   }
 
   function selectNext() {
     const next = (parseInt(effect.id) + 1) % EFFECTS.length;
-    setEffect({
-      id: next.toString() as SketchEffect["id"],
-    });
+    setEffect({ id: next.toString() as SketchEffect["id"] });
+    play();
+  }
+
+  function toggleColor(event: ChangeEvent<HTMLInputElement>) {
+    setEffect({ color: event.target.checked });
+    play();
   }
 
   return (
     <div className="surface effects">
+      <div className="port port-horizontal" />
       <fieldset>
         <legend>
           <span>effect</span>
@@ -81,7 +85,17 @@ export function InputEffect({ index, effect, setEffect }: EffectProps) {
             </button>
           </div>
         </div>
+        <label className="effect-toggle">
+          <span>color</span>
+          <input
+            type="checkbox"
+            name={`effect-${index}-color`}
+            checked={effect.color}
+            onChange={toggleColor}
+          />
+        </label>
       </fieldset>
+      <div className="port port-vertical" />
     </div>
   );
 }

@@ -31,12 +31,12 @@ export function Feedback({ enableAudio }: FeedbackProps) {
             label="drop"
             value={feedback.threshold}
             step={0.05}
-            min={0}
+            min={-1}
             max={1}
             onChange={(value) => {
               setFeedback({ threshold: value });
               playScroll({
-                playbackRate: rangePlaybackRate(normalizeRangeValue(value, 0, 1)),
+                playbackRate: rangePlaybackRate(normalizeRangeValue(value, -1, 1)),
               });
             }}
           />

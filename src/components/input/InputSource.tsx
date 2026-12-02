@@ -1,18 +1,22 @@
 import { useState, type ChangeEvent } from "react";
 // import { useDropzone } from "react-dropzone";
+import { useShallow } from "zustand/shallow";
 
 import { useSoundEffects } from "../../hooks/useSoundEffects";
 import { useVideoDevices } from "../../hooks/useVideoDevices";
-import { type SketchSource } from "../../state/sketch";
+import { useGlobalState } from "../../state/global";
+import { type InputKey, type SketchSource } from "../../state/sketch";
 
 import "./InputSource.css";
 
 interface SourceProps {
+  index: InputKey;
   source: SketchSource;
   setSource: (source: Partial<SketchSource>) => void;
 }
 
-export function InputSource({ source, setSource }: SourceProps) {
+export function InputSource({ index, source, setSource }: SourceProps) {
+  const openAssetPicker = useGlobalState((state) => state.openAssetPicker);
   const [play] = useSoundEffects("click_subtle");
   // const [file, setFile] = useState<File | null>(null);
   const devices = useVideoDevices();
@@ -73,18 +77,21 @@ export function InputSource({ source, setSource }: SourceProps) {
           </label>
         )}
         {source.type === "video" && (
-          <label className="control">
-            <span>URL</span>
-            <input
-              type="text"
-              name="videoUrl"
-              value={source.videoUrl}
-              onChange={(event) => {
-                setSource({ videoUrl: event.target.value });
-                // play();
-              }}
-            />
-          </label>
+          <>
+            <label className="control">
+              <span>URL</span>
+              <input
+                type="text"
+                name="videoUrl"
+                value={source.videoUrl}
+                onChange={(event) => {
+                  setSource({ videoUrl: event.target.value });
+                  // play();
+                }}
+              />
+            </label>
+            <button onClick={() => openAssetPicker(index)}>library</button>
+          </>
         )}
         {source.type === "noise" && (
           <>

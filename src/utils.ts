@@ -1,3 +1,5 @@
+export const notFalse = (line: string | boolean) => line !== false;
+
 export const denormalizeRangeValue = (
   value: number,
   min: number,

@@ -6,9 +6,12 @@ import type {
   SketchSource,
   SketchState,
 } from "./state/sketch";
-import { typedFromEntries, typedObjectEntries, typedObjectKeys } from "./utils";
-
-export const notFalse = (line: string | boolean) => line !== false;
+import {
+  notFalse,
+  typedFromEntries,
+  typedObjectEntries,
+  typedObjectKeys,
+} from "./utils";
 
 const MOUSE_POSITIONS = [
   "x = () => (-mouse.x/width)+.5",
@@ -17,6 +20,8 @@ const MOUSE_POSITIONS = [
 
 const EFFECTS_MAP = new Map(EFFECTS.map((effect) => [effect.id, effect.code]));
 const BLEND_MODES_MAP = new Map(BLEND_MODES.map((mode) => [mode.id, mode.fn]));
+
+const fmt = (n: number) => (Number.isInteger(n) ? n.toFixed(0) : n.toFixed(2));
 
 function generateHydraFeedbackCode(
   o: string,
@@ -34,22 +39,27 @@ function generateHydraFeedbackCode(
   } = feedback;
 
   const scaleValue = audioReactive
-    ? `() => (${scale} + a.fft[0] * ${audioReactiveAmount})`
-    : `${scale}`;
+    ? `() => (${fmt(scale)} + a.fft[0] * ${fmt(audioReactiveAmount)})`
+    : `${fmt(scale)}`;
 
   const maskTransform = mask
     ? `.mask(shape(24,0.4,0)${followCursor ? ".scroll(()=>-x(),()=>-y())" : ""})`
     : false;
 
+  const lumaTransform =
+    threshold >= 0
+      ? `.luma(${fmt(threshold)},1e-6)`
+      : `.invert(1).luma(Math.abs(${fmt(threshold)}),1e-6).invert(1)`;
+
   return [
     `src(${o})`,
     `  .layer(`,
     `    src(o2)`,
+    lumaTransform,
     maskTransform,
-    `      .luma(${threshold},1e-6)`,
     followCursor ? `.scroll(()=>x(),()=>y())` : false,
     `  )`,
-    `  .modulateScale(src(${o}).scale(1 + ${intensity}),${scaleValue},${offset})`,
+    `  .modulateScale(src(${o}).scale(1 + ${fmt(intensity)}),${scaleValue},${fmt(offset)})`,
     `  .out(${o})`,
   ]
     .filter(notFalse)
@@ -71,7 +81,7 @@ function generateHydraEffectsCode(sketch: SketchState) {
     })();
     // source += `.scale(0.5)`;
     if (input.effect.id && !!EFFECTS_MAP.get(input.effect.id)) {
-      source += EFFECTS_MAP.get(input.effect.id);
+      source += EFFECTS_MAP.get(input.effect.id)?.(input.effect.color);
     }
     // source += `.out(o${index})`;
     source += `.scale(0.5).out(o${index})`;
@@ -80,11 +90,12 @@ function generateHydraEffectsCode(sketch: SketchState) {
 }
 
 function generateHydraBlendCode(sketch: SketchState) {
+  const bg = sketch.feedback.threshold >= 0 ? "solid(0,0,0)" : "solid(1,1,1)";
   const blendFn = BLEND_MODES_MAP.get(sketch.blendMode);
   if (blendFn) {
-    return `src(o0)${blendFn(sketch.blend)}.out(o2)`;
+    return `${bg}.layer(src(o0))${blendFn(sketch.blend)}.out(o2)`;
   }
-  return "src(o0).out(o2)";
+  return `${bg}.src(o0).out(o2)`;
 }
 
 // merge source and effect dicts

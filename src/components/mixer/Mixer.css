@@ -1,55 +1,74 @@
 .mixer {
-  width: 494px;
-  height: 124px;
+  width: 354px;
+  height: 232px;
   /* background-color: #0d3f61; */
   margin-bottom: 1rem;
+  margin-left: -7rem;
+  margin-top: -4rem;
+  margin-right: 2rem;
   padding: 1rem 0.5rem 0.5rem;
   color: #0b72b7;
   --highlight: #0b588ba4;
 }
 
 .surface.mixer:before {
-  background-image: url(../../assets/mixer.gif);
+  background-image: url(../../assets/mixer_2_2.gif);
 }
 
 .mixer legend {
   padding-left: 0.5rem;
 }
 
-.mixer .control input[type=range] {
-  flex: 1;
+.mixer fieldset {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
 }
 
-.mixer .control {
-  display: flex;
+.mixer .control {}
+
+.mixer .input-mixer {
+  padding: 0.5rem 0.75rem;
 }
+
+.mixer .control input[type=range] {}
 
 input[type=range].fader {
   --thumb-color: #141924;
-  --thumb-width: 3.5rem;
-  --thumb-height: 1.75rem;
+  --thumb-width: 3rem;
+  --thumb-height: 1.5rem;
 
   --track-width: 100%;
-  --track-height: 0.75rem;
+  --track-height: 0.5rem;
 
   --tick-color: rgba(0, 139, 202, 0.1);
   --tick-width: 2px;
   --tick-height: 0.5rem;
   --tick-spacing: calc((var(--track-width) - var(--thumb-width)) / 10);
   --tick-x-offset: calc(var(--thumb-width) / 2 + ((var(--tick-width) / 2) * -1));
-  --tick-y-offset: calc(var(--tick-height) + 0.125rem);
+  --tick-y-offset: 0px;
 
   -webkit-appearance: none;
   position: relative;
   width: var(--track-width);
-  height: calc(var(--thumb-height) + (var(--tick-y-offset) * 2));
-  background: linear-gradient(90deg, var(--tick-color) var(--tick-width), transparent 0),
-    linear-gradient(90deg, var(--tick-color) var(--tick-width), transparent 0);
+  height: max(var(--thumb-height), calc(var(--track-height) + (2 * var(--tick-height))));
+  background: repeating-linear-gradient(90deg,
+      var(--tick-color) 0,
+      var(--tick-color) var(--tick-width),
+      transparent var(--tick-width),
+      transparent var(--tick-spacing)),
+    repeating-linear-gradient(90deg,
+      var(--tick-color) 0,
+      var(--tick-color) var(--tick-width),
+      transparent var(--tick-width),
+      transparent var(--tick-spacing));
+  /* repeating-linear-gradient(90deg, var(--tick-color) var(--tick-width), transparent 0); */
   background-clip: padding-box;
   background-position: var(--tick-x-offset) var(--tick-y-offset),
     var(--tick-x-offset) calc(100% - var(--tick-y-offset));
-  background-repeat: repeat-x;
-  background-size: var(--tick-spacing) var(--tick-height);
+  background-repeat: no-repeat;
+  background-size: calc(100% - (2 * var(--tick-x-offset)) - var(--tick-width)) calc(var(--tick-height) - (var(--track-height) / 2));
   cursor: pointer;
   overflow: visible;
 
@@ -115,7 +134,6 @@ input[type=range].fader::-webkit-slider-thumb {
   background-color: var(--thumb-color);
   background-image: var(--thumb-gradient);
   cursor: ew-resize;
-  margin-top: 0;
   margin-top: calc((var(--track-height) - var(--thumb-height)) / 2);
   mix-blend-mode: normal;
   z-index: 1;
@@ -150,4 +168,35 @@ input[type=range].fader:before {
 input[type=range].fader:focus:before,
 input[type=range].fader:active:before {
   box-shadow: 0 0 0 calc(var(--track-height) / 4) var(--highlight, rgba(255, 255, 255, 0.1));
+}
+
+.range-discrete datalist {
+  display: block;
+}
+
+.range-discrete datalist option {
+  transform-origin: top right;
+  transform: rotate(60deg);
+  width: 2rem;
+  text-align: right;
+  font-size: 0.875rem;
+  display: inline-flex;
+  justify-content: flex-end;
+}
+
+.range-discrete datalist option {}
+
+.mixer .port-input-1 {
+  top: 60px;
+  left: 0;
+}
+
+.mixer .port-input-2 {
+  top: 60px;
+  right: -2px;
+}
+
+.mixer .port-output {
+  bottom: 60px;
+  right: -2px;
 }

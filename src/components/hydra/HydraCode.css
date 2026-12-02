@@ -1,5 +1,5 @@
 .hydra-code {
-  grid-area: code;
+  max-width: 100%;
 }
 
 .hydra-code pre {

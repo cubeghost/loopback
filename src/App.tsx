@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import { useShallow } from "zustand/shallow";
 
 import Logo from "./assets/logo_2_5.gif";
-import { Assets } from "./components/Assets";
 import { Credits } from "./components/Credits";
 import { Feedback } from "./components/feedback/Feedback";
 import { HydraCode } from "./components/hydra/HydraCode";
@@ -12,6 +11,7 @@ import { Input } from "./components/input/Input";
 import { Mixer } from "./components/mixer/Mixer";
 import { PermissionsModal } from "./components/permissions/PermissionsModal";
 import { PermissionsPrompts } from "./components/permissions/PermissionsPrompts";
+import { AssetModal } from "./components/picker/AssetModal";
 import { HYDRA_HEIGHT, HYDRA_WIDTH } from "./constants";
 import { useSketch } from "./state/sketch";
 
@@ -60,7 +60,7 @@ function App() {
           <img src={Logo} alt="loopback" />
         </h1>
 
-        <div className="grid">
+        <div className="upper">
           <Input index={0} />
           <Input index={1} />
 
@@ -72,9 +72,9 @@ function App() {
           <Feedback enableAudio={microphone === "granted"} />
         </div>
 
-        {/* <HydraCode /> */}
+        <HydraCode />
 
-        {/* <Assets /> */}
+        <AssetModal />
 
         <Credits />
         {!permissionsModal && <PermissionsPrompts />}
