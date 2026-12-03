@@ -87,12 +87,14 @@ export function InputEffect({ index, effect, setEffect }: EffectProps) {
         </div>
         <label className="effect-toggle">
           <span>color</span>
-          <input
-            type="checkbox"
-            name={`effect-${index}-color`}
-            checked={effect.color}
-            onChange={toggleColor}
-          />
+          <div className="effect-toggle-inner">
+            <input
+              type="checkbox"
+              name={`effect-${index}-color`}
+              checked={effect.color}
+              onChange={toggleColor}
+            />
+          </div>
         </label>
       </fieldset>
       <div className="port port-vertical" />

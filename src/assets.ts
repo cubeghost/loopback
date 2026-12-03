@@ -59,4 +59,22 @@ export const VIDEO_ASSETS = [
     permalink:
       "https://giphy.com/gifs/trippy-abstract-pi-slices-kDWdAv36e33pzVgBwL",
   },
+  {
+    id: "shamecube",
+    videoUrl:
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZno3bWd0ZHB6c3dybGVvNm12ZzJmM3kxMW11dzllbnZ2bnptaDk4MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3Mm6HZud4m2oU/giphy.mp4",
+    thumbUrl:
+      "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExZno3bWd0ZHB6c3dybGVvNm12ZzJmM3kxMW11dzllbnZ2bnptaDk4MiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3Mm6HZud4m2oU/200_s.gif",
+    permalink:
+      "https://giphy.com/gifs/shame-confession-embarrassed-3Mm6HZud4m2oU",
+  },
+  {
+    id: "tron",
+    videoUrl:
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2IyMXR1Z25xMjF2aTBpczg5dWk1bW9yOTAzM3V0bnhma3J5Y3p0NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/V4obCEfh73dVWf3w0W/giphy.mp4",
+    thumbUrl:
+      "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2IyMXR1Z25xMjF2aTBpczg5dWk1bW9yOTAzM3V0bnhma3J5Y3p0NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/V4obCEfh73dVWf3w0W/200_s.gif",
+    permalink:
+      "https://giphy.com/gifs/shame-confession-embarrassed-3Mm6HZud4m2oU",
+  },
 ] as const;

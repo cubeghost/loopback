@@ -203,6 +203,7 @@
 
 .effects .effect-toggle {
   position: relative;
+  top: 3rem
 }
 
 .effects .effect-toggle input[type=checkbox] {
@@ -213,44 +214,32 @@
   inset: 0;
 }
 
-.effects .effect-toggle {
-  --b: 0.75rem;
-  /* the boder thickness */
-  --a: 40deg;
-  /* control the progression */
-
-  display: block;
-  box-sizing: content-box;
+.effects .effect-toggle-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 2rem;
-  aspect-ratio: 1;
-  padding: var(--b);
-  border-radius: 50%;
-  background: var(--foreground);
-  --g: /var(--b) var(--b) no-repeat radial-gradient(50% 50%, #000 97%, #0000);
-  mask: top var(--g),
-    calc(50% + 50%*sin(var(--a))) calc(50% - 50%*cos(var(--a))) var(--g),
-    linear-gradient(#0000 0 0) content-box intersect,
-    conic-gradient(#000 var(--a), #0000 0);
+  aspect-ratio: 2;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M50 50 A 100 100 0 0 1 150 50' stroke-width='60' stroke-linecap='round' stroke='%23000' fill='transparent'/%3E%3C/svg%3E");
+  mask-repeat: no-repeat;
+  background-color: var(--foreground);
 }
 
-.effects .effect-toggle:after {
+.effects .effect-toggle-inner:after {
   content: "";
   display: block;
-  box-sizing: content-box;
-  width: 2rem;
+  width: 0.5rem;
   aspect-ratio: 1;
-  padding: var(--b);
-  position: absolute;
-  inset: 0;
-  background: var(--highlight);
-  mask:
-    calc(50% + 50%*sin(var(--a))) calc(50% - 50%*cos(var(--a))) var(--g);
-  transform: rotate(calc(var(--a) * -1));
+  margin-top: 1px;
+  background-color: var(--highlight);
+  border-radius: 50%;
+  transform: rotate(-40deg);
+  transform-origin: 50% 200%;
   transition: transform 200ms ease;
 }
 
-.effects .effect-toggle:has(:checked):after {
-  transform: rotate(0deg);
+.effects .effect-toggle-inner:has(:checked):after {
+  transform: rotate(40deg);
 }
 
 .input-panel-0 .effects .port-horizontal {
